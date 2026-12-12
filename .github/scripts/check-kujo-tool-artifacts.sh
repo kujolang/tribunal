@@ -32,21 +32,20 @@ if (( ${#missing_rules[@]} > 0 )); then
   exit 1
 fi
 
+requested_head="$head_sha"
+if ! head_sha="$(git rev-parse --verify --end-of-options "$requested_head^{commit}" 2>/dev/null)"; then
+  echo "[tool-artifacts] ERROR: head SHA is not available locally: $requested_head"
+  exit 1
+fi
+
 if [[ -z "$base_sha" || "$base_sha" == "0000000000000000000000000000000000000000" ]]; then
-  if git rev-parse --verify HEAD^\{commit\} >/dev/null 2>&1; then
-    base_sha="$(git rev-parse HEAD^)"
-  else
-    echo "[tool-artifacts] OK: ignore rules are present; no commit range to scan"
-    exit 0
+  base_sha="$(git rev-parse --verify "$head_sha^" 2>/dev/null)" || base_sha=""
+else
+  requested_base="$base_sha"
+  if ! base_sha="$(git rev-parse --verify --end-of-options "$requested_base^{commit}" 2>/dev/null)"; then
+    echo "[tool-artifacts] ERROR: base SHA is not available locally: $requested_base"
+    exit 1
   fi
-fi
-if ! git rev-parse --verify "$base_sha^{commit}" >/dev/null 2>&1; then
-  echo "[tool-artifacts] ERROR: base SHA is not available locally: $base_sha"
-  exit 1
-fi
-if ! git rev-parse --verify "$head_sha^{commit}" >/dev/null 2>&1; then
-  echo "[tool-artifacts] ERROR: head SHA is not available locally: $head_sha"
-  exit 1
 fi
 if [[ "$scan_mode" != "history" && "$scan_mode" != "final-tree" ]]; then
   echo "[tool-artifacts] ERROR: ARTIFACT_SCAN_MODE must be history or final-tree"
@@ -58,19 +57,27 @@ trap 'rm -rf "$matcher_dir"' EXIT
 cp "$artifact_ignore_file" "$matcher_dir/.gitignore"
 git -C "$matcher_dir" init -q
 
+# At a root commit or shallow boundary, inspect all paths in the available tree.
+# Materialize Git output so a failed enumeration cannot look like an empty scan.
+paths_file="$matcher_dir/paths"
+if [[ "$scan_mode" == "final-tree" || -z "$base_sha" ]]; then
+  git ls-tree -r --name-only -z "$head_sha" >"$paths_file"
+else
+  git log --format='%H' "$base_sha..$head_sha" >"$matcher_dir/commits"
+  while IFS= read -r commit; do
+    git diff-tree --root --no-commit-id --name-only -r -m -z "$commit"
+  done <"$matcher_dir/commits" >"$paths_file"
+fi
+
 violations=()
 while IFS= read -r -d '' changed_path; do
   if match="$(git -C "$matcher_dir" check-ignore --no-index -v -- "$changed_path" 2>/dev/null)"; then
     violations+=("$changed_path ($match)")
+  elif [[ "$?" != 1 ]]; then
+    echo "[tool-artifacts] ERROR: could not check artifact path: $changed_path"
+    exit 1
   fi
-done < <(if [[ "$scan_mode" == "final-tree" ]]; then
-  git ls-tree -r --name-only -z "$head_sha"
-else
-  git log --format='%H' "$base_sha..$head_sha" |
-    while IFS= read -r commit; do
-      git diff-tree --root --no-commit-id --name-only -r -m -z "$commit"
-    done
-fi)
+done <"$paths_file"
 
 if (( ${#violations[@]} > 0 )); then
   echo "[tool-artifacts] ERROR: $scan_mode scan found ignored Kujo tool artifacts"
