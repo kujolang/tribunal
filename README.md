@@ -51,7 +51,7 @@ export KUJO_BIN=../kujo/target/release/kujo
 ./bin/tribunal list --status completed --limit 5
 ```
 
-Use Kujo 1.8.0. Put `kujo` on `PATH` or set `KUJO_BIN`/`KUJO` to its executable. The launcher runs `kujo run tribunal.kujo` from this repository. Mock mode is the default: it runs offline, needs no credentials, and produces deterministic results.
+Use Kujo 1.11.0. Put `kujo` on `PATH` or set `KUJO_BIN`/`KUJO` to its executable. The launcher runs `kujo run tribunal.kujo` from this repository. Mock mode is the default: it runs offline, needs no credentials, and produces deterministic results.
 
 The tagged 1.0.2 source passed [Kujo 1.8.0 verification](docs/compatibility/kujo-1.8.0-2026-10-07.json) on macOS Intel. The original three-platform release checks used Kujo 1.5.0. To reproduce those receipts, use the exact runtime revision in the [integration matrix](docs/INTEGRATION_MATRIX.md).
 
