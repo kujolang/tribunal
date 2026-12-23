@@ -2,16 +2,15 @@
 
 ## Requirements
 
-Tribunal 1.0.2 supports the verified Kujo 1.5.0 release profile and supplemental Kujo 1.8.0 execution on macOS Intel, and requires Bash for the packaged `bin/tribunal` launcher. Release reproduction pins Kujo commit `cc2d7dbb59a8dc05f00d629e100932f56f4062f6`; use the runtime digest in the candidate platform or archive receipt. Put `kujo` on `PATH` or set `KUJO_BIN`/`KUJO` to the absolute executable path. Rebuilding and smoke-testing the release ZIP also requires Python 3 and `unzip`. Supported platforms are limited to the v1 receipts in [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
+Tribunal 1.0.3 targets Kujo 1.11.0 and requires Bash for the packaged `bin/tribunal` launcher. Release reproduction pins Kujo commit `82c79a67849d8b8c1ddf6998df3a64dea2c7aadc`; use the runtime digest in the candidate platform or archive receipt. Put `kujo` on `PATH` or set `KUJO_BIN`/`KUJO` to the absolute executable path. Rebuilding and smoke-testing the release ZIP also requires Python 3 and `unzip`. Supported platforms are limited to the v1 receipts in [PLATFORM_SUPPORT.md](PLATFORM_SUPPORT.md).
 
 ## Source checkout
 
 After the release owner creates the verified tag:
 
 ```bash
-git clone --branch v1.0.2 --depth 1 https://github.com/kujolang/tribunal.git
+git clone --branch v1.0.3 --depth 1 https://github.com/kujolang/tribunal.git
 cd tribunal
-git checkout v1.0.0
 export KUJO_BIN=/absolute/path/to/kujo
 ./bin/tribunal version
 ./bin/tribunal doctor --json
@@ -21,7 +20,7 @@ Before the tag exists, release preparation uses the exact candidate commit recor
 
 ## Generated archive
 
-Obtain `tribunal-v1.0.2.zip`, `release-archive-receipt.json`, and the published checksum from the approved release channel. Follow [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md), extract into a new directory, then run:
+Obtain `tribunal-v1.0.3.zip`, `release-archive-receipt.json`, and the published checksum from the approved release channel. Follow [RELEASE_VERIFICATION.md](RELEASE_VERIFICATION.md), extract into a new directory, then run:
 
 ```bash
 export KUJO_BIN=/absolute/path/to/kujo
@@ -37,7 +36,7 @@ The archive contains `SHA256SUMS`, `SBOM.spdx.json`, and `provenance.intoto.json
 With Kennel 1.0.0 and Kujo available:
 
 ```bash
-kujo run /path/to/kennel/kennel.kujo -- add github:kujolang/tribunal@v1.0.2 --alias tribunal
+kujo run /path/to/kennel/kennel.kujo -- add github:kujolang/tribunal@v1.0.3 --alias tribunal
 kujo run /path/to/kennel/kennel.kujo -- install
 kujo run /path/to/kennel/kennel.kujo -- validate
 ```
@@ -46,7 +45,7 @@ The package exports `tribunal` (`src/lib.kujo`), `config`, `contracts`, `panels`
 
 ## Compatibility
 
-Product/CLI 1.0.0, library API 1.0.0, configuration, record, export/import, and evidence compatibility are defined in [V1_COMPATIBILITY.md](V1_COMPATIBILITY.md). Signature envelope 1.0.0, 1.1.0, and provider 1.2.0 remain readable. Portable bundle schema 1.0.0 and encrypted-bundle schemas 1.0.0/1.1.0 remain independent from the product version. Optional local integrations are supported only at the exact revisions in [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md).
+Product/CLI 1.0.3, library API 1.0.0, configuration, record, export/import, and evidence compatibility are defined in [V1_COMPATIBILITY.md](V1_COMPATIBILITY.md). Signature envelope 1.0.0, 1.1.0, and provider 1.2.0 remain readable. Portable bundle schema 1.0.0 and encrypted-bundle schemas 1.0.0/1.1.0 remain independent from the product version. Optional local integrations are supported only at the exact revisions in [INTEGRATION_MATRIX.md](INTEGRATION_MATRIX.md).
 
 ## Upgrade
 

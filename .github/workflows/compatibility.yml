@@ -32,7 +32,7 @@ jobs:
         with:
           persist-credentials: false
           repository: kujolang/kujo
-          ref: cc2d7dbb59a8dc05f00d629e100932f56f4062f6
+          ref: 82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
           path: kujo
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -149,7 +149,7 @@ jobs:
           KUJO_BIN: ${{ github.workspace }}/kujo/target/release/kujo
           TRIBUNAL_PLATFORM: ${{ matrix.platform }}
           TRIBUNAL_SOURCE_REVISION: ${{ github.sha }}
-          TRIBUNAL_KUJO_REVISION: cc2d7dbb59a8dc05f00d629e100932f56f4062f6
+          TRIBUNAL_KUJO_REVISION: 82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
           TRIBUNAL_COMPATIBILITY_OUTPUT: ${{ runner.temp }}/compatibility-${{ matrix.platform }}.json
           TRIBUNAL_RUNNER_IMAGE: github-hosted:${{ matrix.runner }}
         run: |

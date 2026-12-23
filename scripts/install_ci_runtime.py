@@ -9,12 +9,12 @@ import tarfile
 import tempfile
 from urllib.request import urlopen
 
-VERSION = "1.5.0"
-REVISION = "cc2d7dbb59a8dc05f00d629e100932f56f4062f6"
+VERSION = "1.11.0"
+REVISION = "82c79a67849d8b8c1ddf6998df3a64dea2c7aadc"
 ASSETS = {
-    "linux-x86_64": ("linux-x64", "cd267f39c1243f6500889fb3678a1a5206ad1ef99c53d7336265ff31267f0675"),
-    "macos-x86_64": ("macos-x64", "1aebcd482125031104b2df79abae6db57973f1874ceb196f95989b14e287d820"),
-    "macos-arm64": ("macos-arm64", "2dcbda6f3e3cb01cffa1c4824571a6df316165ae3b554e1ec4a15941432f2af0"),
+    "linux-x86_64": ("linux-x64", "f9d517b45cfcfb97248002f9564f69300898079f5d79149c9dd31d06827dd3d4"),
+    "macos-x86_64": ("macos-x64", "27d86dfb753b3891a02065cded0faac7cea2afb5121bb9f97f3a6ee751f82b45"),
+    "macos-arm64": ("macos-arm64", "3fb279aff9bc14ab302b14ab31cfcf53c094dd0f0391b83fc916fd3a1e307bcf"),
 }
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_BINARY_BYTES = 128 * 1024 * 1024
