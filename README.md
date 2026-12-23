@@ -1,6 +1,6 @@
 # Tribunal
 
-[![Version](https://img.shields.io/badge/version-1.0.2-black)](https://github.com/kujolang/tribunal/releases/tag/v1.0.2)
+[![Version](https://img.shields.io/badge/version-1.0.3-black)](https://github.com/kujolang/tribunal/releases/tag/v1.0.3)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![Built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
@@ -10,11 +10,11 @@ Each run keeps the prompts, testimony, ruling, and supporting evidence. You can 
 
 The application runs locally and is written in [Kujo](https://github.com/kujolang/kujo). It uses Kujo for process isolation, HTTP, cryptography, JSON Schema validation, and filesystem controls. Python 3 helpers normalize release ZIPs and test raw HTTP requests. The application has no Node, npm, TypeScript, JavaScript, or provider-SDK runtime dependency. The earlier TypeScript implementation remains on the `typescript` branch.
 
-See the [1.0.2 release and verification receipt](https://github.com/kujolang/tribunal/releases/tag/v1.0.2) and [CI results](https://github.com/kujolang/tribunal/actions/workflows/compatibility.yml).
+See the [1.0.3 release and verification receipt](https://github.com/kujolang/tribunal/releases/tag/v1.0.3) and [CI results](https://github.com/kujolang/tribunal/actions/workflows/compatibility.yml).
 
 ## Production-readiness statement
 
-Tribunal 1.0.2 is a patch release for local or operator-controlled decision evidence. The stable v1 contract covers the documented CLI, Kujo library API, configuration, local evidence, inspection, and portable bundles on platforms with passing release receipts.
+Tribunal 1.0.3 is a patch release for local or operator-controlled decision evidence. The stable v1 contract covers the documented CLI, Kujo library API, configuration, local evidence, inspection, and portable bundles on platforms with passing release receipts.
 
 Each deployment must certify its own identity, signing, policy custody, storage, filesystem, live-provider, backup, and network controls, and obtain organizational approval. The independent security review has been commissioned but is not complete.
 
@@ -69,7 +69,7 @@ See [operations](docs/OPERATIONS.md) and [operator recipes](docs/RECIPES.md) for
 
 ## Version and compatibility boundaries
 
-- Product version and CLI version are `1.0.2`; `tribunal version` is authoritative for the running checkout.
+- Product version and CLI version are `1.0.3`; `tribunal version` is authoritative for the running checkout.
 - The Kujo library API is independently versioned `1.0.0`. Compatible additions may occur within API 1.x; removing or repurposing public functions or envelope fields requires API 2.0.
 - Evidence, event, signature, bundle, encryption, provenance, configuration, and other schema versions are independent contracts. Product releases do not change these versions just to match the product number.
 - The supported v1 CLI commands, options, exit meanings, compatibility guarantees, and breaking-change policy are defined in [the v1 compatibility contract](docs/V1_COMPATIBILITY.md). Generated command details live in [the command reference](docs/COMMAND_REFERENCE.md).

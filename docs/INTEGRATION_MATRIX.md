@@ -1,10 +1,10 @@
 # Kujo ecosystem integration certification matrix
 
-The machine-readable matrix in `INTEGRATION_MATRIX.json` pins the exact adjacent revisions exercised for the Tribunal 1.0.2 candidate. “Verified” means the named local/offline contract and gate passed together; it does not certify live cloud credentials, a public registry, hosted operation, or a deployment not represented by that gate.
+The machine-readable matrix in `INTEGRATION_MATRIX.json` pins the exact adjacent revisions exercised for the Tribunal 1.0.3 candidate. “Verified” means the named local/offline contract and gate passed together; it does not certify live cloud credentials, a public registry, hosted operation, or a deployment not represented by that gate.
 
 | Integration | Version | Verified local contract |
 | --- | ---: | --- |
-| Kujo Runtime | 1.5.0 | Interpreter/VM execution and the exact runtime primitives used by every gate |
+| Kujo Runtime | 1.11.0 | Interpreter/VM execution and the exact runtime primitives used by every gate |
 | Kujo AI SDK | 1.0.0 | Real bridge, provider-neutral resolution, offline provider fixture |
 | PackWrite | 1.0.0 | Real isolated repository-context bridge |
 | RunLedger | 1.0.0 | Trusted signed-run ingestion and receipt |
@@ -19,6 +19,6 @@ Watchdog 1.0.0 was reviewed and is intentionally excluded from the v1 dependency
 
 The automated gate verifies product-version agreement, required fields, exact 40-character revisions, and that every local checkout is at the declared commit. Upgrades require changing the matrix revision/version, rerunning the named gate and the full Tribunal release suite, and recording any contract migration. A version discovered locally but not pinned here is compatible only provisionally.
 
-The September 26 hardening candidate explicitly targets official Kujo v1.5.0 (`cc2d7dbb59a8dc05f00d629e100932f56f4062f6`) at the user's request. Other integration pins remain unchanged. Historical release receipts retain their original runtime identities.
+Tribunal 1.0.3 targets official Kujo v1.11.0 (`82c79a67849d8b8c1ddf6998df3a64dea2c7aadc`). Other integration pins remain unchanged. Historical release receipts retain their original runtime identities.
 
-Compatibility CI installs official native Kujo release archives through `scripts/install_ci_runtime.py`, verifies platform-specific SHA-256 pins before reading executable bytes, and checks the executable version before publication. The source checkout remains at the matrix revision. Runtime upgrades must update the installer's version/revision/archive hashes together with this matrix and workflow source pins. The release workflow retains its locked source build; every Tribunal compatibility test and performance budget still runs.
+Compatibility CI installs official native Kujo release archives through `scripts/install_ci_runtime.py`, verifies platform-specific SHA-256 pins before reading executable bytes, and checks the executable version before publication. The source checkout remains at the matrix revision. Runtime upgrades must update the installer's version/revision/archive hashes together with this matrix and workflow source pins. The release workflow uses the same verified installer; every Tribunal compatibility test and performance budget still runs.

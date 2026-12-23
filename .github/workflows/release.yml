@@ -55,7 +55,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: kujolang/kujo
-          ref: cc2d7dbb59a8dc05f00d629e100932f56f4062f6
+          ref: 82c79a67849d8b8c1ddf6998df3a64dea2c7aadc
           path: kujo
           token: ${{ secrets.KUJO_ECOSYSTEM_TOKEN || github.token }}
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -118,10 +118,8 @@ jobs:
           ref: 9e82e8f5b05edca948f6a432ae517031388296e6
           path: watchdog
           token: ${{ secrets.KUJO_ECOSYSTEM_TOKEN || github.token }}
-      - uses: dtolnay/rust-toolchain@stable
-      - name: Build pinned Kujo runtime
-        working-directory: kujo
-        run: cargo build --release --locked
+      - name: Install verified Kujo runtime
+        run: python3 scripts/install_ci_runtime.py --platform linux-x86_64 --destination "$KUJO_BIN"
 
       - name: Verify release inputs and tag safety
         env:
